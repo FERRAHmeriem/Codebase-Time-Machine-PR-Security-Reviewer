@@ -27,3 +27,27 @@ def review(code, past=()):
         think=False,
     )
     return response.message.content
+
+
+TEST_INSTRUCTIONS = """Write one pytest test that checks the code is secure.
+Import the functions from the module `target`.
+Use sqlite3 with an in-memory database: create the tables the code needs and add two rows.
+Call the function with a malicious input such as "' OR '1'='1" and assert that
+no data is returned. The test must pass on secure code and fail on vulnerable code.
+Reply with Python code only."""
+
+
+def write_test(code):
+    response = ollama.chat(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": TEST_INSTRUCTIONS},
+            {"role": "user", "content": code},
+        ],
+        think=False,
+    )
+    text = response.message.content.strip()
+    fence = "`" * 3
+    if fence in text:
+        text = text.split(fence)[1].removeprefix("python")
+    return text.strip() + "\n"

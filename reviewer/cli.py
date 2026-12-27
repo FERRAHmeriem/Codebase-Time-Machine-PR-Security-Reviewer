@@ -2,6 +2,7 @@ from reviewer.diff import get_diff
 from reviewer.history import search_history
 from reviewer.llm import review
 from reviewer.parser import changed_functions
+from reviewer.sandbox import prove
 
 
 def main():
@@ -16,6 +17,7 @@ def main():
         print("  related:", commit.splitlines()[0])
     print("Reviewing...")
     print(review(code, past))
+    prove()
 
 
 if __name__ == "__main__":
