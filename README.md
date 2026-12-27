@@ -109,5 +109,3 @@ Tests run in a container with no network, a read-only file system and limits on 
 - [x] Patch and retry loop with LangGraph
 - [x] Measure bugs found and false alarms
 - [x] Comment on GitHub pull requests
-- [ ] Run automatically with webhooks
-- [ ] Support more bug types
