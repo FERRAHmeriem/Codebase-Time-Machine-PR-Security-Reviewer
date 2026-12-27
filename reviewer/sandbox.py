@@ -16,7 +16,7 @@ def run_test(source, test):
         return subprocess.run(
             ["docker", "run", "--rm", "--network", "none",
              "--memory", "256m", "--cpus", "1", "--pids-limit", "64",
-             "--read-only", "-v", f"{folder}:/work:ro", IMAGE,
+             "--read-only", "--tmpfs", "/tmp:size=16m", "-v", f"{folder}:/work:ro", IMAGE,
              "timeout", "30", "python", "-B", "-m", "pytest",
              "-q", "-p", "no:cacheprovider", "test_target.py"],
             capture_output=True, text=True, encoding="utf-8",
