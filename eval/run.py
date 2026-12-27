@@ -1,9 +1,7 @@
 import difflib
-import sys
 from pathlib import Path
 
 from eval.cases import CASES
-from reviewer import llm
 from reviewer.history import search_history
 from reviewer.llm import review, write_test
 from reviewer.sandbox import run_test
@@ -34,9 +32,7 @@ def score(results, column):
     return f"found {found}/{bugs} bugs, {false_alarms}/{len(results) - bugs} false alarms"
 
 
-def evaluate(provider):
-    llm.PROVIDER = provider
-    print(f"\n=== {llm.MODELS[provider]} ===")
+def main():
     results, answers = [], []
     for name, (has_bug, old, new) in CASES.items():
         print(f"Running {name}...")
@@ -52,13 +48,7 @@ def evaluate(provider):
     summary = f"\nReview: {score(results, 2)}\nTest:   {score(results, 3)}\n"
     report = "\n".join(table) + "\n" + summary
     print("\n" + report)
-    Path(f"eval/results_{provider}.md").write_text(report + "\n" + "\n".join(answers), encoding="utf-8")
-
-
-def main():
-    # "python -m eval.run" tests both; add "ollama" or "gemini" to test one.
-    for provider in sys.argv[1:] or ["ollama", "gemini"]:
-        evaluate(provider)
+    Path("eval/results.md").write_text(report + "\n" + "\n".join(answers), encoding="utf-8")
 
 
 if __name__ == "__main__":
