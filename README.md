@@ -1,4 +1,4 @@
-# Bugproof
+# Codebase Time Machine PR Security Reviewer
 
 An AI code reviewer that doesn't trust its own opinion: it **proves** a bug with a test before suggesting a fix.
 
