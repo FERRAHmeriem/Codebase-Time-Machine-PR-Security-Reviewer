@@ -51,3 +51,26 @@ def write_test(code):
     if fence in text:
         text = text.split(fence)[1].removeprefix("python")
     return text.strip() + "\n"
+
+
+FIX_INSTRUCTIONS = """Fix the security bug in this Python file.
+Keep the same function names, parameters and normal behaviour.
+The test shows the bug. If an earlier fix failed, read the error and try again.
+Reply with the complete corrected file, Python code only."""
+
+
+def write_fix(code, test, error=""):
+    prompt = f"FILE:\n{code}\nTEST:\n{test}\nERROR FROM LAST ATTEMPT:\n{error}"
+    response = ollama.chat(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": FIX_INSTRUCTIONS},
+            {"role": "user", "content": prompt},
+        ],
+        think=False,
+    )
+    text = response.message.content.strip()
+    fence = "`" * 3
+    if fence in text:
+        text = text.split(fence)[1].removeprefix("python")
+    return text.strip() + "\n"

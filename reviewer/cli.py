@@ -1,4 +1,5 @@
 from reviewer.diff import get_diff
+from reviewer.graph import fix
 from reviewer.history import search_history
 from reviewer.llm import review
 from reviewer.parser import changed_functions
@@ -17,7 +18,8 @@ def main():
         print("  related:", commit.splitlines()[0])
     print("Reviewing...")
     print(review(code, past))
-    prove()
+    for path, code, test in prove():
+        fix(path, code, test)
 
 
 if __name__ == "__main__":

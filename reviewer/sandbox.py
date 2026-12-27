@@ -25,6 +25,7 @@ def run_test(source, test):
 
 def prove(base="main", attempts=3):
     """A bug is confirmed if a test passes on the old code and fails on the new."""
+    confirmed = []
     for path in changed_lines(base):
         try:
             old = git("show", f"{base}:./{path}")
@@ -39,7 +40,9 @@ def prove(base="main", attempts=3):
             if before.returncode == 0 and after.returncode == 1:
                 print("BUG CONFIRMED. The test passes before the change and fails after it.")
                 print(test)
+                confirmed.append((path, new, test))
                 break
             print(f"  not confirmed (old: {before.returncode}, new: {after.returncode})")
             if before.returncode != 0:
                 print((before.stdout + before.stderr)[-600:])
+    return confirmed
