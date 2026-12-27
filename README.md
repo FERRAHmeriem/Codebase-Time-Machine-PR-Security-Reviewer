@@ -41,7 +41,7 @@ Apply this fix? (y/n)
 
 ## On a pull request
 
-![Comment posted by Bugproof on a pull request](demo.png)
+![Comment posted by Bugproof on a pull request](image.png)
 
 Only bugs proven by a test are posted, after you approve them. Install the [GitHub CLI](https://cli.github.com) and run `gh auth login` once. Then, from a pushed branch with an open pull request:
 
