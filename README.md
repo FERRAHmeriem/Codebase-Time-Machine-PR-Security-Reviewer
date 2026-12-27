@@ -60,9 +60,9 @@ tests/          # tests for the agent
 
 ## Roadmap
 
-- [ ] Review a diff from the command line
-- [ ] Parse changed functions with AST
-- [ ] Search Git history with embeddings
+- [ * ] Review a diff from the command line
+- [ * ] Parse changed functions with AST
+- [ * ] Search Git history with embeddings
 - [ ] Generate tests and run them in Docker
 - [ ] Patch and retry loop with LangGraph
 - [ ] Comment on GitHub pull requests
