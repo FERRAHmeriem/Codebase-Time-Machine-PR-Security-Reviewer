@@ -73,3 +73,11 @@ tests/          # tests for the agent
 Tests run in a container with no network access, a non-root user, and limits on time, memory and CPU. API keys never go inside the container. PR content is treated as untrusted data. A human approves every fix.
 
 Docker lowers the risk but doesn't remove it, so use the agent only on code you trust for now.
+
+## Results
+10 small SQL injection cases, one run, qwen3.5:4b on a GTX 1650.
+
+| Method | Bugs found | False alarms |
+|---|---|---|
+| AI review alone | 5/5 | 5/5 (3 claimed SQL injection) |
+| Proof by test | 4/5 | 0/5 |
