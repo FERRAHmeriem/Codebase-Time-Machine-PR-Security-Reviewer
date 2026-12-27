@@ -45,4 +45,7 @@ def prove(base="main", attempts=3):
             print(f"  not confirmed (old: {before.returncode}, new: {after.returncode})")
             if before.returncode != 0:
                 print((before.stdout + before.stderr)[-600:])
+        else:
+            print(f"{path}: NOT PROVEN. No test could reproduce a bug. "
+                  "Treat the review above as unconfirmed.")
     return confirmed
