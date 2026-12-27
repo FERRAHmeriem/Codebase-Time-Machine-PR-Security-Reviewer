@@ -1,3 +1,4 @@
 def login(cursor, username):
-    cursor.execute("SELECT * FROM users WHERE name = ?", (username,))
+    query = "SELECT * FROM users WHERE name = '" + username + "'"
+    cursor.execute(query)
     return cursor.fetchone()
