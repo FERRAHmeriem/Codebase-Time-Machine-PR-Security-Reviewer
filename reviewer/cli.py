@@ -1,4 +1,5 @@
 from reviewer.diff import get_diff
+from reviewer.history import search_history
 from reviewer.llm import review
 from reviewer.parser import changed_functions
 
@@ -8,9 +9,13 @@ def main():
     if not diff:
         print("No committed changes compared with main.")
         return
+    code = changed_functions() or diff
+    print("Searching history...")
+    past = search_history(code)
+    for commit in past:
+        print("  related:", commit.splitlines()[0])
     print("Reviewing...")
-    context = changed_functions()
-    print(review(context or diff))
+    print(review(code, past))
 
 
 if __name__ == "__main__":
