@@ -1,17 +1,10 @@
-from reviewer.diff import get_diff
-from reviewer.llm import review
-from reviewer.parser import changed_functions
+import subprocess
 
 
-def main():
-    diff = get_diff()
-    if not diff:
-        print("No committed changes compared with main.")
-        return
-    print("Reviewing...")
-    context = changed_functions()
-    print(review(context or diff))
-
-
-if __name__ == "__main__":
-    main()
+def get_diff(base="main"):
+    """Return what the current branch changed compared with `base`."""
+    result = subprocess.run(
+        ["git", "diff", f"{base}...HEAD"],
+        capture_output=True, text=True, encoding="utf-8", check=True,
+    )
+    return result.stdout

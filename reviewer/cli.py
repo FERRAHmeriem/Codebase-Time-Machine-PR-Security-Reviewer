@@ -1,5 +1,6 @@
 from reviewer.diff import get_diff
 from reviewer.llm import review
+from reviewer.parser import changed_functions
 
 
 def main():
@@ -8,7 +9,8 @@ def main():
         print("No committed changes compared with main.")
         return
     print("Reviewing...")
-    print(review(diff))
+    context = changed_functions()
+    print(review(context or diff))
 
 
 if __name__ == "__main__":
